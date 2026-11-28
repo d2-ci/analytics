@@ -248,6 +248,8 @@
     "Year": "Année",
     "Select year": "Sélectionner une année",
     "Period": "Période",
+    "Could not load period types": "Impossible de charger les types de période",
+    "Something went wrong when loading the period types. Try again later or contact your system administrator.": "",
     "Selected Periods": "Périodes sélectionnées",
     "No period types available": "Aucun type de période disponible",
     "No period types are enabled in the system. Please contact your system administrator.": "Aucun type de période n'est activé dans le système. Veuillez contacter votre administrateur système.",

@@ -268,6 +268,8 @@
     "Year": "سنة",
     "Select year": "اختر السنة",
     "Period": "الفترة الزمنية",
+    "Could not load period types": "تعذر تحميل أنواع الفترات",
+    "Something went wrong when loading the period types. Try again later or contact your system administrator.": "",
     "Selected Periods": "الفترات المحددة",
     "No period types available": "",
     "No period types are enabled in the system. Please contact your system administrator.": "",

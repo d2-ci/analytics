@@ -243,6 +243,8 @@
     "Year": "Йил",
     "Select year": "Йилни танланг",
     "Period": "Давр",
+    "Could not load period types": "Даврийлик тури юкланмади",
+    "Something went wrong when loading the period types. Try again later or contact your system administrator.": "",
     "Selected Periods": "Танланган Даврлар",
     "No period types available": "",
     "No period types are enabled in the system. Please contact your system administrator.": "",
