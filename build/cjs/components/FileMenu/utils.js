@@ -14,20 +14,35 @@ const FILE_TYPE_EVENT_VISUALIZATION = exports.FILE_TYPE_EVENT_VISUALIZATION = 'e
 const supportedFileTypes = exports.supportedFileTypes = [FILE_TYPE_EVENT_REPORT, FILE_TYPE_VISUALIZATION, FILE_TYPE_MAP, FILE_TYPE_EVENT_VISUALIZATION];
 const endpointFromFileType = fileType => `${fileType}s`;
 
-// Lower-case labels for use mid-sentence in the dialogs.
-// eventVisualization covers more than one vis type, so the vis type decides
-// the label. A missing vis type keeps the old "line list" label.
+// Lower-case labels for use mid-sentence in the dialogs, e.g.
+// "Delete pivot table". Built on each call so the current locale is used.
 exports.endpointFromFileType = endpointFromFileType;
-const labelForEventVisualization = visType => {
-  switch (visType) {
-    case undefined:
-    case _visTypes.VIS_TYPE_LINE_LIST:
-      return _d2I18n.default.t('line list');
-    case _visTypes.VIS_TYPE_PIVOT_TABLE:
-      return _d2I18n.default.t('pivot table');
-    default:
-      return _d2I18n.default.t('visualization');
-  }
+const getEventVisualizationLabels = () => ({
+  [_visTypes.VIS_TYPE_COLUMN]: _d2I18n.default.t('column chart'),
+  [_visTypes.VIS_TYPE_STACKED_COLUMN]: _d2I18n.default.t('stacked column chart'),
+  [_visTypes.VIS_TYPE_BAR]: _d2I18n.default.t('bar chart'),
+  [_visTypes.VIS_TYPE_STACKED_BAR]: _d2I18n.default.t('stacked bar chart'),
+  [_visTypes.VIS_TYPE_LINE]: _d2I18n.default.t('line chart'),
+  [_visTypes.VIS_TYPE_LINE_LIST]: _d2I18n.default.t('line list'),
+  [_visTypes.VIS_TYPE_AREA]: _d2I18n.default.t('area chart'),
+  [_visTypes.VIS_TYPE_STACKED_AREA]: _d2I18n.default.t('stacked area chart'),
+  [_visTypes.VIS_TYPE_PIE]: _d2I18n.default.t('pie chart'),
+  [_visTypes.VIS_TYPE_RADAR]: _d2I18n.default.t('radar chart'),
+  [_visTypes.VIS_TYPE_GAUGE]: _d2I18n.default.t('gauge'),
+  [_visTypes.VIS_TYPE_YEAR_OVER_YEAR_LINE]: _d2I18n.default.t('year over year line chart'),
+  [_visTypes.VIS_TYPE_YEAR_OVER_YEAR_COLUMN]: _d2I18n.default.t('year over year column chart'),
+  [_visTypes.VIS_TYPE_SINGLE_VALUE]: _d2I18n.default.t('single value'),
+  [_visTypes.VIS_TYPE_PIVOT_TABLE]: _d2I18n.default.t('pivot table'),
+  [_visTypes.VIS_TYPE_SCATTER]: _d2I18n.default.t('scatter chart'),
+  [_visTypes.VIS_TYPE_BUBBLE]: _d2I18n.default.t('bubble chart')
+});
+
+// eventVisualization covers every EventVisualizationType, so the vis type
+// decides the label. A missing vis type keeps the old "line list" label and
+// an unknown one falls back to "visualization".
+const labelForEventVisualization = (visType = _visTypes.VIS_TYPE_LINE_LIST) => {
+  var _getEventVisualizatio;
+  return (_getEventVisualizatio = getEventVisualizationLabels()[visType]) !== null && _getEventVisualizatio !== void 0 ? _getEventVisualizatio : _d2I18n.default.t('visualization');
 };
 const labelForFileType = (fileType, visType) => {
   switch (fileType) {
