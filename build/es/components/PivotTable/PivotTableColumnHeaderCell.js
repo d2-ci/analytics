@@ -20,6 +20,14 @@ export const PivotTableColumnHeaderCell = ({
   const isLeafLevel = level === engine.columnDepth - 1;
   const lineCount = engine.adaptiveClippingController.getColumnHeaderRowLineCount(level);
   const isWrappedSpanningHeader = !isLeafLevel && lineCount > 1;
+  /* The row has room for the label of a header with all its columns in
+   * view. With some of them clipped the label needs more lines, and these
+   * must not make the row any higher. */
+  const labelStyle = isWrappedSpanningHeader ? {
+    display: '-webkit-box',
+    WebkitBoxOrient: 'vertical',
+    WebkitLineClamp: lineCount
+  } : undefined;
   return /*#__PURE__*/React.createElement(PivotTableHeaderCell, {
     axisClippingResult: clippingResult.columns,
     index: index,
@@ -34,16 +42,6 @@ export const PivotTableColumnHeaderCell = ({
         height,
         whiteSpace: isLeafLevel || isWrappedSpanningHeader ? 'pre-line' : 'nowrap'
       };
-
-      /* The row has room for the label of a header with all its
-       * columns in view. With some of them clipped the label needs
-       * more lines, and these must not make the row any higher. */
-      const labelStyle = isWrappedSpanningHeader ? {
-        display: '-webkit-box',
-        WebkitBoxOrient: 'vertical',
-        WebkitLineClamp: lineCount,
-        maxHeight: lineCount * engine.fontSize
-      } : undefined;
       if (engine.options.fixColumnHeaders) {
         style.top = engine.adaptiveClippingController.getColumnHeaderRowOffset(level);
         // left value for the column header cells should be sum of row headers' width when engine.options.fixRowHeaders is true

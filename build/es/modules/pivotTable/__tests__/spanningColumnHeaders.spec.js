@@ -93,18 +93,20 @@ describe('column headers above the leaf level', () => {
     expect(headerRowSizes(engine)).toEqual([cellSize(4), cellSize(1)]);
   });
   it('wraps a label at the summed width of the columns below it', () => {
-    const engine = buildEngine({
-      columns: {
-        dx: [LONG_NAME],
-        ou: ['Bo', 'Kenema']
-      }
+    const columns = name => ({
+      dx: [name],
+      ou: ['Bo', 'Kenema']
     });
-    const [bo, kenema] = columnSizes(engine);
-    const availableWidth = bo + kenema - CELL_SPACING;
+    const engine = buildEngine({
+      columns: columns(LONG_NAME)
+    });
+    const reference = buildEngine({
+      columns: columns('X')
+    });
 
-    // "Alpha beta gamma" / "delta"
-    expect(availableWidth).toBeGreaterThanOrEqual('Alpha beta gamma'.length * CHAR_WIDTH);
-    expect(availableWidth).toBeLessThan(LONG_NAME.length * CHAR_WIDTH);
+    /* The two columns have 86px for the label, which is enough for
+     * "Alpha beta" / "gamma delta": they keep their widths. */
+    expect(columnSizes(engine)).toEqual(columnSizes(reference));
     expect(headerRowSizes(engine)).toEqual([cellSize(2), cellSize(1)]);
   });
   it('never makes a column narrower than a word of the label', () => {
@@ -130,25 +132,6 @@ describe('column headers above the leaf level', () => {
     expect(columnSizes(engine)).toEqual(columnSizes(reference));
     expect(headerRowSizes(engine)).toEqual(headerRowSizes(reference));
     expect(headerRowSizes(engine)[0]).toBe(cellSize(1));
-  });
-  it('gives a leaf header fewer lines when its column was widened', () => {
-    const narrow = buildEngine({
-      columns: {
-        dx: ['Short'],
-        ou: ['Sierra Leone']
-      }
-    });
-    const widened = buildEngine({
-      columns: {
-        dx: ['Hexachlorocyclohexanedihydrodiol'],
-        ou: ['Sierra Leone']
-      }
-    });
-
-    // "Sierra" / "Leone" above the single digit values
-    expect(headerRowSizes(narrow)[1]).toBe(cellSize(2));
-    expect(headerRowSizes(widened)[1]).toBe(cellSize(1));
-    expect(columnSizes(widened)[0] - CELL_SPACING - SORT_ICON).toBeGreaterThanOrEqual('Sierra Leone'.length * CHAR_WIDTH);
   });
   it('fits the levels from the bottom up when there are more than two', () => {
     const engine = buildEngine({

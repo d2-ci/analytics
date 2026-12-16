@@ -3,7 +3,7 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.headerStacksAreEqual = exports.getHeaderForDisplay = void 0;
+exports.getHeaderForDisplay = void 0;
 const headerStacksAreEqual = (a, b, limit) => {
   for (let i = 0; i <= limit; ++i) {
     if (a[i] !== b[i]) {
@@ -12,7 +12,6 @@ const headerStacksAreEqual = (a, b, limit) => {
   }
   return true;
 };
-exports.headerStacksAreEqual = headerStacksAreEqual;
 const getHeaderForDisplay = ({
   start,
   count,

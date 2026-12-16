@@ -117,10 +117,8 @@ describe('PivotTable column headers above the leaf level', () => {
         whiteSpace: 'pre-line',
         height: `${cellSize(4)}px`
       });
-      // The label can never make the row higher than that
-      expect(getLabel(header)).toHaveStyle({
-        maxHeight: '44px'
-      });
+      // The label is clamped, so it can never make the row higher
+      expect(getLabel(header).style.display).toBe('-webkit-box');
     });
   });
   it('keeps a label on its one line when all labels of the row fit', () => {
@@ -130,7 +128,7 @@ describe('PivotTable column headers above the leaf level', () => {
         whiteSpace: 'nowrap',
         height: `${cellSize(1)}px`
       });
-      expect(getLabel(header).style.maxHeight).toBe('');
+      expect(getLabel(header).style.display).toBe('');
     });
   });
   it('fixes the leaf headers below the full height of the wrapped row', () => {
