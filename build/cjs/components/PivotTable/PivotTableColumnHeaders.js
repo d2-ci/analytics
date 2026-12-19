@@ -34,7 +34,7 @@ const PivotTableColumnHeaders = ({
     }) => /*#__PURE__*/_react.default.createElement(_PivotTableEmptyCell.PivotTableEmptyCell, {
       classes: "column-header",
       style: {
-        minWidth: size
+        width: size
       }
     }),
     ItemComponent: ({

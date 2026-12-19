@@ -14,6 +14,7 @@ const getMutation = type => ({
 export const DeleteDialog = ({
   type,
   id,
+  visType,
   onClose,
   onDelete,
   onError
@@ -35,9 +36,9 @@ export const DeleteDialog = ({
     onClose: onClose,
     dataTest: "file-menu-delete-modal"
   }, /*#__PURE__*/React.createElement(ModalTitle, null, i18n.t('Delete {{fileType}}', {
-    fileType: labelForFileType(type)
+    fileType: labelForFileType(type, visType)
   })), /*#__PURE__*/React.createElement(ModalContent, null, i18n.t('This {{fileType}} and related interpretations will be deleted. Continue?', {
-    fileType: labelForFileType(type)
+    fileType: labelForFileType(type, visType)
   })), /*#__PURE__*/React.createElement(ModalActions, null, /*#__PURE__*/React.createElement(ButtonStrip, null, /*#__PURE__*/React.createElement(Button, {
     onClick: onClose,
     secondary: true,
@@ -51,6 +52,7 @@ export const DeleteDialog = ({
 DeleteDialog.propTypes = {
   id: PropTypes.string,
   type: PropTypes.oneOf(supportedFileTypes),
+  visType: PropTypes.string,
   onClose: PropTypes.func,
   onDelete: PropTypes.func,
   onError: PropTypes.func

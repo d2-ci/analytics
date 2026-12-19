@@ -319,6 +319,26 @@ describe('FileMenu component ', () => {
       selector: 'h1'
     })).toBeVisible();
   });
+  test('renders the DeleteDialog with the vis type label for an event visualization', async () => {
+    const user = _userEvent.default.setup();
+    renderFileMenu({
+      fileType: 'eventVisualization',
+      fileObject: {
+        id: 'delete-test',
+        type: 'PIVOT_TABLE',
+        access: {
+          delete: true,
+          manage: true,
+          update: true
+        }
+      }
+    });
+    await openDropdown();
+    await user.click(_react.screen.getByTestId(MENU_ITEMS.DELETE.testId));
+    expect(await _react.screen.findByText('Delete pivot table', {
+      selector: 'h1'
+    })).toBeVisible();
+  });
   test('renders the SaveAsDialog when the Save as… button is clicked', async () => {
     const user = _userEvent.default.setup();
     renderFileMenu(fullAccessProps);

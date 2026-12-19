@@ -84,6 +84,7 @@ const FileMenu = ({
         return /*#__PURE__*/_react.default.createElement(_DeleteDialog.DeleteDialog, {
           type: fileType,
           id: fileObject.id,
+          visType: fileObject.type,
           onDelete: onDeleteConfirm,
           onError: onError,
           onClose: onDialogClose

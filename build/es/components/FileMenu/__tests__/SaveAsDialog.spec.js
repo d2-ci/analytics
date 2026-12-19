@@ -1,3 +1,4 @@
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -21,6 +22,16 @@ describe('FileMenu - SaveAsDialog component', () => {
   test('renders a ModalTitle containing the type prop', () => {
     render(/*#__PURE__*/React.createElement(SaveAsDialog, props));
     expect(screen.getByRole('heading')).toHaveTextContent(`Save ${props.type} as`);
+  });
+  test('uses the vis type for the heading of an event visualization', () => {
+    render(/*#__PURE__*/React.createElement(SaveAsDialog, _extends({}, props, {
+      type: "eventVisualization",
+      object: {
+        ...props.object,
+        type: 'PIVOT_TABLE'
+      }
+    })));
+    expect(screen.getByRole('heading')).toHaveTextContent('Save pivot table as');
   });
   test('renders a InputField for name with prefilled value from the object prop', () => {
     render(/*#__PURE__*/React.createElement(SaveAsDialog, props));

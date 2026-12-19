@@ -1,6 +1,7 @@
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+import { getHeaderForDisplay } from './getHeaderForDisplay.js';
 import { measureTextWithWrapping } from './measureText.js';
 import { CLIPPED_AXIS_PARTITION_SIZE_PX, CLIPPED_CELL_MIN_SIZE } from './pivotTableConstants.js';
 export class AdaptiveClippingController {
@@ -56,8 +57,11 @@ export class AdaptiveClippingController {
       ...options
     });
   }
+  get cellSpacing() {
+    return this.engine.cellPadding * 2 + /*border*/2;
+  }
   getCellSize(contentSize) {
-    return Math.ceil(contentSize) + this.engine.cellPadding * 2 + /*border*/2;
+    return Math.ceil(contentSize) + this.cellSpacing;
   }
   finalizeAxis(axis) {
     axis.headerSize = 0;
@@ -101,7 +105,91 @@ export class AdaptiveClippingController {
         size: this.getCellSize((_axis$sizes$index2 = axis.sizes[index]) === null || _axis$sizes$index2 === void 0 ? void 0 : _axis$sizes$index2.size)
       };
     });
+    if (isColumn) {
+      this.fitSpanningColumnHeaders();
+    }
     this.populateAxisPartitions(axis);
+  }
+
+  /* A column header above the leaf level spans the columns below it, and
+   * these get their width from their own content. Where that leaves too
+   * little room for the label of the header, the label wraps, as the label
+   * of a leaf header does. The columns are only widened for a word that is
+   * too long to fit. */
+  fitSpanningColumnHeaders() {
+    const map = this.engine.columnMap;
+
+    // The headers are the ones that are rendered when no column is
+    // clipped, from the level above the leaves and up: widening the
+    // columns of a header also gives the headers above it more room
+    const forEachSpanningHeader = callback => {
+      for (let level = this.engine.columnDepth - 2; level >= 0; --level) {
+        for (let index = 0, span; index < map.length; index += span) {
+          const header = getHeaderForDisplay({
+            start: 0,
+            count: map.length,
+            index,
+            dimensionLevel: level,
+            getHeader: i => this.engine.getColumnHeader(i),
+            showHierarchy: this.engine.visualization.showHierarchy
+          });
+          span = header.span;
+          if (header.label) {
+            const columnSizes = map.slice(index, index + span).map(column => this.columns.sizes[column]);
+            callback(header.label, columnSizes, level);
+          }
+        }
+      }
+    };
+    // A justifyBuffer of the full width wraps the label wherever there is
+    // a space, which is what the browser does
+    const measure = (label, columnSizes) => {
+      const availableWidth = columnSizes.reduce((sum, {
+        size
+      }) => sum + size, -this.cellSpacing);
+      const {
+        width,
+        height
+      } = this.measureText(label, {
+        maxWidth: availableWidth,
+        justifyBuffer: availableWidth
+      });
+      return {
+        missingWidth: Math.ceil(width) - availableWidth,
+        height
+      };
+    };
+    forEachSpanningHeader((label, columnSizes) => {
+      const {
+        missingWidth
+      } = measure(label, columnSizes);
+      if (missingWidth > 0) {
+        const share = Math.ceil(missingWidth / columnSizes.length);
+        columnSizes.forEach(columnSize => {
+          columnSize.size += share;
+        });
+      }
+    });
+
+    // The heights can only be measured once all the widths are final
+    forEachSpanningHeader((label, columnSizes, level) => {
+      this.rows.headerSizes[level] = Math.max(this.rows.headerSizes[level], measure(label, columnSizes).height);
+    });
+  }
+
+  // The summed height of the column header rows above the given one
+  getColumnHeaderRowOffset(level) {
+    let offset = 0;
+    for (let i = 0; i < level; ++i) {
+      var _this$rows$headerSize;
+      offset += (_this$rows$headerSize = this.rows.headerSizes[i]) !== null && _this$rows$headerSize !== void 0 ? _this$rows$headerSize : this.getCellSize(this.engine.fontSize);
+    }
+    return offset;
+  }
+
+  // The number of lines the column header row has room for
+  getColumnHeaderRowLineCount(level) {
+    return Math.round((this.rows.headerSizes[level] - this.cellSpacing) / this.engine.fontSize) || 1;
   }
   populateAxisPartitions(axis) {
     axis.totalSize = 0;

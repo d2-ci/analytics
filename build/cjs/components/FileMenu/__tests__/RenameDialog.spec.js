@@ -26,6 +26,16 @@ describe('FileMenu - RenameDialog component', () => {
     expect(_react.screen.getAllByTestId('file-menu-rename-modal')).toHaveLength(1);
     expect(_react.screen.getByRole('heading')).toHaveTextContent('Rename visualization');
   });
+  test('uses the vis type for the heading of an event visualization', () => {
+    (0, _react.render)(/*#__PURE__*/_react2.default.createElement(_RenameDialog.RenameDialog, _extends({}, props, {
+      type: "eventVisualization",
+      object: {
+        id: 'rename-test',
+        type: 'PIVOT_TABLE'
+      }
+    })));
+    expect(_react.screen.getByRole('heading')).toHaveTextContent('Rename pivot table');
+  });
   test('renders a InputField for name', () => {
     (0, _react.render)(/*#__PURE__*/_react2.default.createElement(_RenameDialog.RenameDialog, props));
     expect(_react.screen.getByTestId('file-menu-rename-modal-name')).toBeInTheDocument();

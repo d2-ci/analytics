@@ -1,3 +1,24 @@
+## [29.10.4](https://github.com/dhis2/analytics/compare/v29.10.3...v29.10.4) (2026-12-16)
+
+
+### Bug Fixes
+
+* wrap pivot table column header labels instead of truncating them (DHIS2-21259) ([#1888](https://github.com/dhis2/analytics/issues/1888)) ([1776ebb](https://github.com/dhis2/analytics/commit/1776ebba36794d920f438b91990df934e3f4dc5f))
+
+## [29.10.3](https://github.com/dhis2/analytics/compare/v29.10.2...v29.10.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* reset the pivot table sort on update and count the filter row when clipping rows (DHIS2-22626, DHIS2-22527) ([#1887](https://github.com/dhis2/analytics/issues/1887)) ([2c87fc0](https://github.com/dhis2/analytics/commit/2c87fc01d847bc8a4bb0e276a72128908055da12))
+
+## [29.10.2](https://github.com/dhis2/analytics/compare/v29.10.1...v29.10.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* use the vis type for the file menu dialog labels of event visualizations (DHIS2-22681) ([#1883](https://github.com/dhis2/analytics/issues/1883)) ([6c821e4](https://github.com/dhis2/analytics/commit/6c821e430b693348657de1c49d58d9993722320f))
+
 ## [29.10.1](https://github.com/dhis2/analytics/compare/v29.10.0...v29.10.1) (2026-11-19)
 
 

@@ -48,7 +48,7 @@ const PivotTableDimensionLabelCell = ({
   };
   if (engine.options.fixColumnHeaders || engine.options.fixRowHeaders) {
     style.zIndex = engine.options.fixColumnHeaders && engine.options.fixRowHeaders ? 2 : 1;
-    style.top = engine.options.fixColumnHeaders ? columnLevel * (engine.fontSize + engine.cellPadding * 2 + 2) : 0;
+    style.top = engine.options.fixColumnHeaders ? engine.adaptiveClippingController.getColumnHeaderRowOffset(columnLevel) : 0;
     style.left = engine.options.fixRowHeaders ?
     // calculate the width of all row header cells on the left of current cell
     engine.adaptiveClippingController.columns.headerSizes.slice(0, rowLevel).reduce((width, acc) => acc += width, 0) : 0;

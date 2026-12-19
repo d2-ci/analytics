@@ -24,6 +24,17 @@ const PivotTableColumnHeaderCell = ({
   const engine = (0, _PivotTableEngineContext.usePivotTableEngine)();
   const width = (_engine$adaptiveClipp = engine.adaptiveClippingController.columns.sizes[engine.columnMap[index]]) === null || _engine$adaptiveClipp === void 0 ? void 0 : _engine$adaptiveClipp.size;
   const height = engine.adaptiveClippingController.rows.headerSizes[level];
+  const isLeafLevel = level === engine.columnDepth - 1;
+  const lineCount = engine.adaptiveClippingController.getColumnHeaderRowLineCount(level);
+  const isWrappedSpanningHeader = !isLeafLevel && lineCount > 1;
+  /* The row has room for the label of a header with all its columns in
+   * view. With some of them clipped the label needs more lines, and these
+   * must not make the row any higher. */
+  const labelStyle = isWrappedSpanningHeader ? {
+    display: '-webkit-box',
+    WebkitBoxOrient: 'vertical',
+    WebkitLineClamp: lineCount
+  } : undefined;
   return /*#__PURE__*/_react.default.createElement(_PivotTableHeaderCell.PivotTableHeaderCell, {
     axisClippingResult: clippingResult.columns,
     index: index,
@@ -31,15 +42,15 @@ const PivotTableColumnHeaderCell = ({
     getHeader: idx => engine.getColumnHeader(idx),
     showHierarchy: engine.visualization.showHierarchy,
     render: header => {
-      const isSortable = level === engine.columnDepth - 1 && header.span === 1 && engine.isSortable(index);
+      const isSortable = isLeafLevel && header.span === 1 && engine.isSortable(index);
       const style = {
         cursor: isSortable ? 'pointer' : 'default',
         width,
         height,
-        whiteSpace: level === engine.columnDepth - 1 ? 'pre-line' : 'nowrap'
+        whiteSpace: isLeafLevel || isWrappedSpanningHeader ? 'pre-line' : 'nowrap'
       };
       if (engine.options.fixColumnHeaders) {
-        style.top = level * (engine.fontSize + engine.cellPadding * 2 + 2);
+        style.top = engine.adaptiveClippingController.getColumnHeaderRowOffset(level);
         // left value for the column header cells should be sum of row headers' width when engine.options.fixRowHeaders is true
         style.left = engine.options.fixRowHeaders ? engine.rowHeaderPixelWidth : 0;
       }
@@ -61,6 +72,7 @@ const PivotTableColumnHeaderCell = ({
       }, /*#__PURE__*/_react.default.createElement("span", {
         "data-test": "visualization-column-header",
         style: {
+          ...labelStyle,
           ...header.style
         },
         className: `jsx-${_PivotTableStyle.cell.__hash}` + " " + "column-header-label"

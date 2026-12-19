@@ -26,7 +26,7 @@ export const RenameDialog = ({
   }, /*#__PURE__*/React.createElement(_JSXStyle, {
     id: modalStyles.__hash
   }, modalStyles), /*#__PURE__*/React.createElement(ModalTitle, null, i18n.t('Rename {{fileType}}', {
-    fileType: labelForFileType(type)
+    fileType: labelForFileType(type, object === null || object === void 0 ? void 0 : object.type)
   })), /*#__PURE__*/React.createElement(ModalContent, null, /*#__PURE__*/React.createElement("div", {
     className: `jsx-${modalStyles.__hash}` + " " + "modal-content"
   }, /*#__PURE__*/React.createElement(InputField, {
@@ -59,7 +59,8 @@ RenameDialog.propTypes = {
   object: PropTypes.shape({
     description: PropTypes.string,
     id: PropTypes.string,
-    name: PropTypes.string
+    name: PropTypes.string,
+    type: PropTypes.string
   }),
   type: PropTypes.oneOf(supportedFileTypes),
   onClose: PropTypes.func,

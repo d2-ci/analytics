@@ -27,7 +27,7 @@ export const PivotTableColumnHeaders = ({
     }) => /*#__PURE__*/React.createElement(PivotTableEmptyCell, {
       classes: "column-header",
       style: {
-        minWidth: size
+        width: size
       }
     }),
     ItemComponent: ({

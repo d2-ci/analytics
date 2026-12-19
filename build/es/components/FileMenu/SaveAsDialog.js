@@ -31,7 +31,7 @@ export const SaveAsDialog = ({
   }, /*#__PURE__*/React.createElement(_JSXStyle, {
     id: modalStyles.__hash
   }, modalStyles), /*#__PURE__*/React.createElement(ModalTitle, null, i18n.t('Save {{fileType}} as', {
-    fileType: labelForFileType(type)
+    fileType: labelForFileType(type, object === null || object === void 0 ? void 0 : object.type)
   })), /*#__PURE__*/React.createElement(ModalContent, null, /*#__PURE__*/React.createElement("div", {
     className: `jsx-${modalStyles.__hash}` + " " + "modal-content"
   }, /*#__PURE__*/React.createElement(InputField, {
@@ -63,7 +63,8 @@ SaveAsDialog.propTypes = {
   object: PropTypes.shape({
     description: PropTypes.string,
     displayName: PropTypes.string,
-    name: PropTypes.string
+    name: PropTypes.string,
+    type: PropTypes.string
   }),
   type: PropTypes.oneOf(supportedFileTypes),
   onClose: PropTypes.func,

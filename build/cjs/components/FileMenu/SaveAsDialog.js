@@ -39,7 +39,7 @@ const SaveAsDialog = ({
   }, /*#__PURE__*/_react.default.createElement(_style.default, {
     id: _FileMenuStyles.modalStyles.__hash
   }, _FileMenuStyles.modalStyles), /*#__PURE__*/_react.default.createElement(_ui.ModalTitle, null, _index.default.t('Save {{fileType}} as', {
-    fileType: (0, _utils.labelForFileType)(type)
+    fileType: (0, _utils.labelForFileType)(type, object === null || object === void 0 ? void 0 : object.type)
   })), /*#__PURE__*/_react.default.createElement(_ui.ModalContent, null, /*#__PURE__*/_react.default.createElement("div", {
     className: `jsx-${_FileMenuStyles.modalStyles.__hash}` + " " + "modal-content"
   }, /*#__PURE__*/_react.default.createElement(_ui.InputField, {
@@ -72,7 +72,8 @@ SaveAsDialog.propTypes = {
   object: _propTypes.default.shape({
     description: _propTypes.default.string,
     displayName: _propTypes.default.string,
-    name: _propTypes.default.string
+    name: _propTypes.default.string,
+    type: _propTypes.default.string
   }),
   type: _propTypes.default.oneOf(_utils.supportedFileTypes),
   onClose: _propTypes.default.func,
